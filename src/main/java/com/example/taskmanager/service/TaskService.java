@@ -3,6 +3,7 @@ package com.example.taskmanager.service;
 import com.example.taskmanager.entity.Task;
 import com.example.taskmanager.entity.Task.Status;
 import com.example.taskmanager.repository.TaskRepository;
+import com.example.taskmanager.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,7 +33,7 @@ public class TaskService {
 
     public Task getById(Long id) {
         return taskRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Task not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
     }
 
     public Task update(Long id, Task updated) {
